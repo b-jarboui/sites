@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bassem's Sites</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>*{box-sizing:border-box}body{margin:0}
+/* Layout: one column of grouped link rows, like a launcher; search on top */
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --fg:#151a22; --muted:#5c6676; --line:#dfe3ea; --accent:#2457d6; --accent-soft:#e7eeff;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1217;--panel:#171b22;--fg:#e8ecf2;--muted:#9aa4b4;--line:#2a313c;--accent:#7aa2ff;--accent-soft:#1c2740;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1217;--panel:#171b22;--fg:#e8ecf2;--muted:#9aa4b4;--line:#2a313c;--accent:#7aa2ff;--accent-soft:#1c2740;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding-block:32px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-size:1.9rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+#q{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);font:inherit}
+#q:focus{outline:2px solid var(--accent);outline-offset:1px}
+section{display:flex;flex-direction:column;gap:8px}
+h2{font-family:var(--display);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+a.row{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+a.row:first-child{border-top:0}
+a.row:hover,a.row:focus-visible{background:var(--accent-soft);outline:none}
+.txt{min-width:0;flex:1}
+.name{font-weight:600}
+.desc{color:var(--muted);font-size:.9rem}
+.url{color:var(--accent);font-size:.8rem;overflow-wrap:anywhere}
+.tag{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.go{color:var(--muted);font-size:1.2rem}
+.empty{color:var(--muted);padding:14px 16px}
+</style></head><body>
+
+<div class="wrap">
+  <header>
+    <h1>Bassem's Sites</h1>
+    <p class="sub">All published courses and dashboards in one place. Tap a row to open it.</p>
+  </header>
+  <input id="q" type="search" placeholder="Search: course, cyber, UAE, statistics…" aria-label="Search sites">
+  <div id="groups"></div>
+</div>
+
+<script>
+const G='https://b-jarboui.github.io/';
+const DATA=[
+ {g:'Courses',items:[
+  ['Data Science Course','From descriptive statistics to AI: 602 narrated lessons with simulations','data-science-course/','English'],
+  ['Cybersecurity in the Age of AI','Cyber course, whole course in one link','cyber-course/','English'],
+  ['الأمن السيبراني في عصر الذكاء الاصطناعي','Cyber course, Arabic edition (Gulf)','cyber-course-ar/','Arabic'],
+  ['Real Stories of Cyber Risk','Live browser lessons built on real cases','cyber-stories-live/','English'],
+  ['Quantitative Research Methods and Statistics','PHQM830 narrated, interactive chapters','voicelearn-qrms/','VoiceLearn'],
+  ['Business Process Management','OPER621 Week 1 adaptive voice lessons','voicelearn-bpm/','VoiceLearn'],
+  ['VoiceLearn','Voice-first learning app prototype','voicelearn/','Prototype']]},
+ {g:'Research dashboards',items:[
+  ['UAE Labour Market Observatory v3','UAE job-ad skills 2021–2026, with US, UK and global benchmarks','uae-labour-market-observatory-v3/','Latest'],
+  ['UAE Labour Market Observatory','Skills, qualifications, experience and industries in UAE job ads','uae-labour-market-observatory/','v2'],
+  ['HQ vs Subsidiary Atlas','Working conditions at headquarters vs foreign subsidiaries of S&P 500 firms','hq-subsidiary-atlas/','Atlas'],
+  ['Corpus IA Explorateur','Corpus explorer','corpus-ia-explorateur/','Explorer']]},
+ {g:'Channels and home',items:[
+  ['Data Science Lovers on YouTube','Video lessons of the data science course, by chapter playlists','https://www.youtube.com/@DataScienceLoversCourse','YouTube'],
+  ['GitHub home page','b-jarboui.github.io','','Home']]}
+];
+const box=document.getElementById('groups'), q=document.getElementById('q');
+function render(){
+  const t=q.value.trim().toLowerCase(); box.innerHTML='';
+  let any=false;
+  for(const grp of DATA){
+    const items=grp.items.filter(i=>!t||(i[0]+' '+i[1]+' '+i[3]).toLowerCase().includes(t));
+    if(!items.length) continue; any=true;
+    const s=document.createElement('section'); s.innerHTML='<h2></h2><div class="list"></div>';
+    s.querySelector('h2').textContent=grp.g+' · '+items.length;
+    const l=s.querySelector('.list');
+    for(const [n,d,u,tag] of items){
+      const href=u.startsWith('http')?u:G+u;
+      const a=document.createElement('a'); a.className='row'; a.href=href; a.target='_blank'; a.rel='noopener';
+      a.innerHTML='<div class="txt"><div class="name"></div><div class="desc"></div><div class="url"></div></div><span class="tag"></span><span class="go" aria-hidden="true">›</span>';
+      a.querySelector('.name').textContent=n; a.querySelector('.desc').textContent=d;
+      a.querySelector('.url').textContent=href.replace('https://',''); a.querySelector('.tag').textContent=tag;
+      l.appendChild(a);
+    }
+    box.appendChild(s);
+  }
+  if(!any) box.innerHTML='<div class="list"><div class="empty">No site matches that search.</div></div>';
+}
+q.addEventListener('input',render); render();
+</script>
+</body></html>
