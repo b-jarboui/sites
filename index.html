@@ -45,7 +45,7 @@ a.row:hover,a.row:focus-visible{background:var(--accent-soft);outline:none}
     <h1>Bassem's Sites</h1>
     <p class="sub">All published courses and dashboards in one place. Tap a row to open it.</p>
   </header>
-  <input id="q" type="search" placeholder="Search: course, cyber, UAE, statistics…" aria-label="Search sites">
+  <input id="q" type="search" placeholder="Search: course, cyber, UAE, statistics, operations…" aria-label="Search sites">
   <div id="groups"></div>
 </div>
 
@@ -54,6 +54,8 @@ const G='https://b-jarboui.github.io/';
 const DATA=[
  {g:'Courses',items:[
   ['Data Science Course','From descriptive statistics to AI: 602 narrated lessons with simulations','data-science-course/','English'],
+  ['Operations Research for Beginners','Linear programming, networks, scheduling and decisions under uncertainty: narrated lessons in the browser, with Try it','or-course/','English'],
+  ['Operations Research: video course','The same 73 lessons as YouTube videos, each with its Try it application','or-course-videos/','Videos'],
   ['Cybersecurity in the Age of AI','Cyber course, whole course in one link','cyber-course/','English'],
   ['الأمن السيبراني في عصر الذكاء الاصطناعي','Cyber course, Arabic edition (Gulf)','cyber-course-ar/','Arabic'],
   ['Real Stories of Cyber Risk','Live browser lessons built on real cases','cyber-stories-live/','English'],
@@ -64,9 +66,10 @@ const DATA=[
   ['UAE Labour Market Observatory v3','UAE job-ad skills 2021–2026, with US, UK and global benchmarks','uae-labour-market-observatory-v3/','Latest'],
   ['UAE Labour Market Observatory','Skills, qualifications, experience and industries in UAE job ads','uae-labour-market-observatory/','v2'],
   ['HQ vs Subsidiary Atlas','Working conditions at headquarters vs foreign subsidiaries of S&P 500 firms','hq-subsidiary-atlas/','Atlas'],
-  ['Corpus IA Explorateur','Corpus explorer','corpus-ia-explorateur/','Explorer']]},
+  ['AI Corpus Explorer','Explore a corpus of texts on artificial intelligence','corpus-ia-explorateur/','Explorer']]},
  {g:'Channels and home',items:[
-  ['Data Science Lovers on YouTube','Video lessons of the data science course, by chapter playlists','https://www.youtube.com/@DataScienceLoversCourse','YouTube'],
+  ['Data Science Lovers on YouTube','Data science and operations research video lessons, plus Shorts','https://www.youtube.com/@DataScienceLoversCourse','YouTube'],
+  ['Math with Pip on YouTube','Primary maths for children: Kindergarten to Grade 5, US and UK','https://www.youtube.com/@MathWithPip','YouTube'],
   ['GitHub home page','b-jarboui.github.io','','Home']]}
 ];
 const box=document.getElementById('groups'), q=document.getElementById('q');
